@@ -1,0 +1,533 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Shopify Admin REST API - Get Orders",
+    "version": "2025-04",
+    "description": "OpenAPI spec (trimmed) for Shopify Admin REST API: Retrieve a list of orders (GET /orders.json)."
+  },
+  "servers": [
+    {
+      "url": "https://{shop}.myshopify.com/admin/api/{version}",
+      "variables": {
+        "shop": {
+          "description": "Shopify store name (without .myshopify.com)",
+          "default": "your-shop"
+        },
+        "version": {
+          "description": "API version",
+          "default": "2025-04"
+        }
+      }
+    }
+  ],
+  "tags": [
+    {
+      "name": "orders",
+      "description": "Orders resource"
+    }
+  ],
+  "paths": {
+    "/orders.json": {
+      "get": {
+        "tags": [
+          "orders"
+        ],
+        "summary": "Retrieve a list of orders",
+        "description": "Retrieve orders from a Shopify store. See Shopify docs for details on filtering and permissions.",
+        "operationId": "getOrders",
+        "parameters": [
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "open",
+                "closed",
+                "cancelled",
+                "any"
+              ]
+            },
+            "description": "Filter by order status."
+          },
+          {
+            "name": "financial_status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Filter by financial status (authorized, paid, pending, refunded, voided)."
+          },
+          {
+            "name": "fulfillment_status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Filter by fulfillment status (shipped, partial, unshipped)."
+          },
+          {
+            "name": "created_at_min",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "description": "Show orders created after date (ISO 8601)."
+          },
+          {
+            "name": "created_at_max",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "description": "Show orders created before date (ISO 8601)."
+          },
+          {
+            "name": "updated_at_min",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "description": "Show orders updated after date (ISO 8601)."
+          },
+          {
+            "name": "updated_at_max",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "description": "Show orders updated before date (ISO 8601)."
+          },
+          {
+            "name": "processed_at_min",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "description": "Show orders processed after date (ISO 8601)."
+          },
+          {
+            "name": "processed_at_max",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "description": "Show orders processed before date (ISO 8601)."
+          },
+          {
+            "name": "since_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "description": "Restrict results to after the specified ID."
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 50,
+              "minimum": 1,
+              "maximum": 250
+            },
+            "description": "Number of results to return (default: 50, max: 250)."
+          },
+          {
+            "name": "ids",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Comma-separated list of order IDs."
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Comma-separated list of fields to include in the response."
+          },
+          {
+            "name": "presentment_currency",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Return amounts in the specified currency."
+          },
+          {
+            "name": "total_price_min",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Filter orders with total_price >= this value."
+          },
+          {
+            "name": "total_price_max",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Filter orders with total_price <= this value."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A JSON object with an `orders` array.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "orders": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Order"
+                      }
+                    }
+                  },
+                  "example": {
+                    "orders": [
+                      {
+                        "id": 450789469,
+                        "name": "#1001",
+                        "email": "jon@example.com",
+                        "created_at": "2025-09-30T12:34:56Z",
+                        "total_price": "199.98",
+                        "currency": "USD",
+                        "financial_status": "paid",
+                        "fulfillment_status": null,
+                        "line_items": [
+                          {
+                            "id": 123,
+                            "product_id": 987,
+                            "variant_id": 111,
+                            "title": "T-Shirt",
+                            "quantity": 2,
+                            "price": "49.99"
+                          }
+                        ],
+                        "billing_address": {
+                          "first_name": "Jon",
+                          "last_name": "Doe",
+                          "city": "San Francisco",
+                          "country": "United States"
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "description": "Client error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "errors": {
+                      "type": "object"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Unexpected error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "errors": {
+                      "type": "object"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "shopify_auth": []
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "shopify_auth": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-Shopify-Access-Token",
+        "description": "Shopify access token header"
+      }
+    },
+    "schemas": {
+      "Order": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "admin_graphql_api_id": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string",
+            "format": "email"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "processed_at": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "number": {
+            "type": "integer"
+          },
+          "note": {
+            "type": "string",
+            "nullable": true
+          },
+          "token": {
+            "type": "string"
+          },
+          "gateway": {
+            "type": "string",
+            "nullable": true
+          },
+          "total_price": {
+            "type": "string"
+          },
+          "subtotal_price": {
+            "type": "string"
+          },
+          "total_tax": {
+            "type": "string"
+          },
+          "currency": {
+            "type": "string"
+          },
+          "financial_status": {
+            "type": "string"
+          },
+          "fulfillment_status": {
+            "type": "string",
+            "nullable": true
+          },
+          "total_discounts": {
+            "type": "string"
+          },
+          "total_line_items_price": {
+            "type": "string"
+          },
+          "buyer_accepts_marketing": {
+            "type": "boolean"
+          },
+          "name": {
+            "type": "string"
+          },
+          "referring_site": {
+            "type": "string",
+            "nullable": true
+          },
+          "cancelled_at": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "cancel_reason": {
+            "type": "string",
+            "nullable": true
+          },
+          "order_number": {
+            "type": "integer"
+          },
+          "discount_codes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string"
+                },
+                "amount": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "note_attributes": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "line_items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LineItem"
+            }
+          },
+          "billing_address": {
+            "$ref": "#/components/schemas/Address"
+          },
+          "shipping_address": {
+            "$ref": "#/components/schemas/Address"
+          },
+          "customer": {
+            "$ref": "#/components/schemas/Customer"
+          }
+        }
+      },
+      "LineItem": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "product_id": {
+            "type": "integer",
+            "nullable": true
+          },
+          "variant_id": {
+            "type": "integer",
+            "nullable": true
+          },
+          "title": {
+            "type": "string"
+          },
+          "quantity": {
+            "type": "integer"
+          },
+          "price": {
+            "type": "string"
+          },
+          "sku": {
+            "type": "string",
+            "nullable": true
+          },
+          "variant_title": {
+            "type": "string",
+            "nullable": true
+          },
+          "vendor": {
+            "type": "string",
+            "nullable": true
+          }
+        }
+      },
+      "Address": {
+        "type": "object",
+        "properties": {
+          "first_name": {
+            "type": "string",
+            "nullable": true
+          },
+          "last_name": {
+            "type": "string",
+            "nullable": true
+          },
+          "address1": {
+            "type": "string",
+            "nullable": true
+          },
+          "address2": {
+            "type": "string",
+            "nullable": true
+          },
+          "city": {
+            "type": "string",
+            "nullable": true
+          },
+          "province": {
+            "type": "string",
+            "nullable": true
+          },
+          "country": {
+            "type": "string",
+            "nullable": true
+          },
+          "zip": {
+            "type": "string",
+            "nullable": true
+          },
+          "phone": {
+            "type": "string",
+            "nullable": true
+          },
+          "country_code": {
+            "type": "string",
+            "nullable": true
+          },
+          "province_code": {
+            "type": "string",
+            "nullable": true
+          }
+        }
+      },
+      "Customer": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "email": {
+            "type": "string",
+            "format": "email"
+          },
+          "first_name": {
+            "type": "string",
+            "nullable": true
+          },
+          "last_name": {
+            "type": "string",
+            "nullable": true
+          },
+          "default_address": {
+            "$ref": "#/components/schemas/Address"
+          }
+        }
+      }
+    }
+  }
+}
